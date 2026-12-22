@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un regalo de Mi Refugio</title>
+<meta name="claude:search" content="Página para celular que cuenta cómo el Taller Protegido Mi Refugio de Zárate pintó y decoró a mano un regalo de madera. Tiene fotos del taller trabajando, un video, quiénes son y cómo contactarlos. Se abre desde un código QR que acompaña al regalo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, cálido y sereno: un regalo hecho a mano, sin estridencias
+   IDEA la propia caja: tapa de pino con marco gris pintado y papel decorado en azul
+   PICTURE la caja terminada grande arriba, después la mesa del taller en fotos y video
+   COLOUR blanco, tinta azul profundo del decoupage, pino dorado, gris de la pintura, naranja de acento
+   TYPE Fraunces para títulos, Nunito Sans para texto, Caveat para notas escritas a mano
+   LAYOUT laptop: título y caja lado a lado sobre banda de pino; teléfono: título, foto, texto */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1a24);
+--ink:light-dark(#14222e,#eef2f5);
+--soft:light-dark(#4d5d6a,#a9b8c4);
+--blue:light-dark(#1d4f75,#7fb3dc);
+--deep:light-dark(#163d5c,#0a1520);
+--pine:light-dark(#ecd3a3,#3a2f1f);
+--pine-ink:light-dark(#5b3f17,#f1dcb2);
+--grey:light-dark(#e4e5e2,#1a2834);
+--accent:light-dark(#c8661c,#f0a25a);
+--line:light-dark(#d5d8d4,#2a3a48)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(30px,4.4vw,44px)}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.note{font-family:Caveat,cursive;font-size:24px;line-height:1.2;color:var(--accent)}
+/* portada */
+.hero{background:var(--pine);background-image:repeating-linear-gradient(97deg,transparent 0 22px,color-mix(in srgb,var(--pine-ink) 6%,transparent) 22px 24px,transparent 24px 61px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{color:var(--deep)}
+:root[data-theme=dark] .hero h1{color:#f6e7c8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#f6e7c8}}
+.hero .lead{font-size:19px;margin-top:20px;max-width:34em;color:var(--pine-ink)}
+.hero .note{margin-top:22px}
+.lid{position:relative;max-width:300px;justify-self:center;width:100%;border-radius:6px;background:var(--grey);padding:10px;box-shadow:0 2px 0 color-mix(in srgb,var(--pine-ink) 25%,transparent),0 24px 40px -24px rgba(40,25,5,.45)}
+.lid img{width:100%;height:auto;border-radius:3px}
+/* galería */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:26px}
+.head p{max-width:36em;color:var(--soft)}
+.nav{display:none;gap:10px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.nav button:hover{border-color:var(--blue);color:var(--blue)}
+.nav button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;max-width:900px;margin-inline:auto}
+.strip figure{margin:0}
+.ph{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:10px;background:var(--grey)}
+.ph img{position:absolute;inset:0;width:100%;height:100%}
+.ph .bg{object-fit:cover;filter:blur(18px) saturate(1.1);transform:scale(1.25);opacity:.75}
+.ph .fg{object-fit:contain}
+.strip figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+.strip figcaption b{display:block;color:var(--ink);font-size:16px}
+/* video */
+.film{background:var(--deep);color:#eef3f7}
+.film .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.film h2{color:#fff}
+.film p{color:#c7d6e2;margin-top:16px;max-width:32em}
+.film video{width:100%;max-width:380px;aspect-ratio:478/850;margin-inline:auto;border-radius:10px;background:#000;box-shadow:0 0 0 10px rgba(255,255,255,.06)}
+.film .note{color:#f3b16f;margin-top:18px}
+/* quiénes */
+.who .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,5vw,64px);align-items:end;margin-bottom:34px}
+.who .intro p{font-size:19px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border-top:5px solid var(--blue);background:color-mix(in srgb,var(--grey) 55%,var(--bg));padding:22px 22px 26px;border-radius:0 0 6px 6px}
+.card h3{margin:0 0 8px;font:700 19px/1.25 "Nunito Sans",sans-serif;color:var(--blue)}
+.card p{font-size:16px}
+.card:nth-child(2){border-color:var(--accent)}
+.card:nth-child(2) h3{color:var(--accent)}
+.card:nth-child(3){border-color:#b98b3e}
+.card:nth-child(3) h3{color:light-dark(#8a6420,#e2bd78)}
+/* mensaje */
+.where{background:var(--pine)}
+.where p,.where dt{color:var(--pine-ink)}
+/* contacto */
+.where .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:start}
+.where dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px 22px;font-size:18px}
+.where dt{color:var(--soft);font-size:15px;padding-top:3px}
+.where dd{margin:0}
+.where a{color:var(--blue);font-weight:700;overflow-wrap:anywhere}
+.where p{margin-top:16px;color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}.who .intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.hero .wrap,.film .wrap,.where .wrap{grid-template-columns:minmax(0,1fr)}
+.hero .wrap{gap:26px}
+.lid{padding:8px;max-width:230px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;overscroll-behavior-x:contain}
+.strip figure{flex:0 0 80%;scroll-snap-align:start}
+.nav{display:flex}
+.film video{max-width:300px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>¡Este regalo lo hicimos con mucho cariño!</h1>
+      <p class="lead">¡Hola! Somos el Taller Protegido Mi Refugio, de Zárate. Pintamos y decoramos a mano cada regalo, así que no hay dos iguales. Esperamos que disfrutes el tuyo tanto como nosotros disfrutamos haciéndolo.</p>
+      <p class="note">Bajá y te contamos cómo fue.</p>
+    </div>
+    <div class="lid">
+      <img src="img/caja-terminada.jpg" alt="Regalo de madera pintado de gris con la tapa decorada con papel de cartas antiguas en tonos azules y naranjas" width="900" height="1600">
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t-proceso">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="t-proceso">Así los hicimos</h2>
+        <p style="margin-top:12px">Una mesa grande, pinceles para todos y muchas ganas.</p>
+      </div>
+      <div class="nav">
+        <button type="button" id="prev" aria-label="Foto anterior">&#8592;</button>
+        <button type="button" id="next" aria-label="Foto siguiente">&#8594;</button>
+      </div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Fotos del taller haciendo los regalos"></div>
+  </div>
+</section>
+
+<section class="film band" aria-labelledby="t-video">
+  <div class="wrap">
+    <div>
+      <h2 id="t-video">¡Te invitamos a ver cómo los hicimos!</h2>
+      <p>Pasá un ratito por nuestra mesa de trabajo y mirá cómo fuimos armando tu regalo.</p>
+      <p class="note">¡Dale play!</p>
+    </div>
+    <video id="vid" src="img/armado.mp4" poster="img/frame30.jpg" controls playsinline preload="metadata" aria-label="Video del taller pintando los regalos"></video>
+  </div>
+</section>
+
+<section class="who band" aria-labelledby="t-quienes">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="t-quienes">¿Quiénes somos?</h2>
+      <p>Somos una asociación civil de Zárate y nos dedicamos a la integración de personas con diferentes discapacidades. Acá trabajamos, aprendemos y la pasamos bien.</p>
+    </div>
+    <div class="three">
+      <article class="card">
+        <h3>Integración laboral</h3>
+        <p>Hacemos y vendemos bolsas de residuos y de papel. ¡Y ahora también regalos hechos a mano!</p>
+      </article>
+      <article class="card">
+        <h3>Integración social</h3>
+        <p>Un espacio seguro, acompañados por profesionales, donde aprendemos cosas nuevas todos los días.</p>
+      </article>
+      <article class="card">
+        <h3>Un lugar para disfrutar</h3>
+        <p>Un lugar para relajarnos, hacer amigos, compartir y disfrutar del día a día.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="where band" aria-labelledby="t-donde">
+  <div class="wrap">
+    <div>
+      <h2 id="t-donde">¡Vení a conocernos!</h2>
+      <p>Si querés visitarnos, comprarnos algo o darnos una mano, acá nos encontrás.</p>
+    </div>
+    <dl>
+      <dt>Dirección</dt><dd>Dorrego 1090, Zárate, Provincia de Buenos Aires</dd>
+      <dt>Teléfono</dt><dd>03487 629432</dd>
+      <dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100064618242530" rel="noopener">Taller Protegido Mi Refugio Zárate</a></dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap">
+    <span>Taller Protegido Mi Refugio · Zárate</span>
+    <span>Hecho a mano, con cariño</span>
+  </div>
+</footer>
+
+<script>
+{
+  const photos = [
+    ['img/taller1.jpg', '¡Manos a la obra!', 'Arrancamos con la primera mano de pintura.'],
+    ['img/taller4.jpg', 'Despacito y con cariño', 'Pincelada a pincelada.'],
+    ['img/taller2.jpg', '¡Sonrisa para la foto!', 'Una pausa y seguimos.'],
+    ['img/taller5.jpg', 'Concentración total', 'Los detalles también cuentan.'],
+    ['img/taller3.jpg', 'En equipo', 'Cada uno con su tapa, todos en la misma mesa.'],
+    ['img/taller6.jpg', 'Ya casi', 'Preparando la tapa para el papel.'],
+    ['img/taller7.jpg', '¿Cómo va quedando?', 'Siempre miramos antes de seguir.'],
+    ['img/caja-flores.jpg', '¡Quedó hermosa!', 'Una tapa recién terminada.'],
+    ['img/caja-terminada.jpg', 'Listo para vos', 'Y acá está tu regalo.']
+  ];
+  const strip = document.getElementById('strip');
+  strip.innerHTML = photos.map(([f, t, d]) =>
+    '<figure><div class="ph"><img class="bg" src="' + f + '" alt="" aria-hidden="true"><img class="fg" src="' + f + '" alt="' + t + ': ' + d + '" width="900" height="1600"></div><figcaption><b>' + t + '</b>' + d + '</figcaption></figure>'
+  ).join('');
+  const step = dir => {
+    const fig = strip.querySelector('figure');
+    const w = fig ? fig.getBoundingClientRect().width + 18 : 300;
+    strip.scrollBy({left: dir * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  strip.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+}
+</script>
+</body>
+</html>
